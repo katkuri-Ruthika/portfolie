@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katkuri Ruthika Reddy | Data Analyst Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: radial-gradient(circle at center, #1a0b2e 0%, #050505 100%); color: #fff; font-family: 'Inter', sans-serif; margin: 0; overflow-x: hidden; }
+        #loader { position: fixed; inset: 0; background: #050505; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; transition: opacity 0.8s ease; }
+        .progress-container { width: 200px; height: 4px; background: #1a1a1a; border-radius: 10px; margin-top: 10px; }
+        .progress-bar { width: 0%; height: 100%; background: #a855f7; border-radius: 10px; animation: load 2s forwards; }
+        @keyframes load { to { width: 100%; } }
+        .glass-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .purple-glow { text-shadow: 0 0 15px rgba(168,85,247,0.5); }
+    
+        .reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
+        .reveal.show{opacity:1;transform:none}
+        .card-hover{transition:transform .25s,border-color .25s,box-shadow .25s}
+        .card-hover:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.6);box-shadow:0 10px 30px rgba(168,85,247,.2)}
+        .cursor::after{content:'|';margin-left:2px;animation:blink 1s infinite;color:#a855f7}
+        @keyframes blink{50%{opacity:0}}
+        .tab{padding:.4rem 1rem;border-radius:9999px;border:1px solid rgba(255,255,255,.2);font-size:.75rem;font-weight:700;color:#9ca3af;transition:.2s}
+        .tab.active,.tab:hover{background:#9333ea;color:#fff;border-color:#9333ea}
+        .bar{height:100%;border-radius:6px;width:0;transition:width .8s ease}
+        #progress{position:fixed;top:0;left:0;height:3px;background:#a855f7;z-index:60;width:0}
+        .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:90;padding:1rem}
+        .modal-bg.open{display:flex}
+    </style>
+</head>
+<body onload="hideLoader()">
+
+    <div id="loader">
+        <h2 class="text-xl font-bold tracking-widest uppercase">Ruthika</h2>
+        <p class="text-[10px] text-gray-500 mt-2">Loading Portfolio...</p>
+        <div class="progress-container"><div class="progress-bar"></div></div>
+    </div>
+
+    <div id="progress"></div>
+    <nav class="flex justify-between items-center px-6 md:px-10 py-6 sticky top-0 bg-black/50 backdrop-blur-md z-40">
+        <div class="text-xl font-bold italic purple-glow">Portfolio</div>
+        <div class="space-x-4 md:space-x-8 text-sm text-gray-400 font-medium">
+            <a href="#home" class="hover:text-white">Home</a>
+            <a href="#about" class="hover:text-white">About</a>
+            <a href="#skills" class="hover:text-white">Skills</a>
+            <a href="#projects" class="hover:text-white">Projects</a>
+            <a href="#insight" class="hover:text-white">Insights</a>
+            <a href="#contact" class="hover:text-white">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-[80vh] flex flex-col items-center justify-center text-center px-6">
+        <div class="mb-6"><i class="fas fa-chart-line text-6xl text-purple-500 opacity-50"></i></div>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+            Hi, I'm <span class="text-purple-500">Katkuri Ruthika</span> –<br>Data Analyst
+        </h1>
+        <p class="text-lg md:text-xl text-purple-300 mb-6 h-8"><span id="typing" class="cursor"></span></p>
+        <p class="text-gray-400 max-w-2xl text-sm md:text-base leading-relaxed mb-8">
+            I turn raw data into clear answers. I clean and analyse data with Python, SQL and Excel, and present the findings in dashboards and charts using Power BI, so teams can make decisions with confidence.
+        </p>
+        <div class="flex gap-4">
+            <a href="#projects" class="px-6 py-2 bg-purple-600 rounded-full text-sm font-bold hover:bg-purple-700 transition">View My Work</a>
+            <a href="https://github.com/katkuri-Ruthika" class="px-6 py-2 border border-white/20 rounded-full text-sm font-bold hover:bg-white/10 transition">GitHub</a>
+            <a href="#contact" class="px-6 py-2 bg-white text-black rounded-full text-sm font-bold hover:bg-purple-200 transition">Hire Me</a>
+        </div>
+        <div class="grid grid-cols-3 gap-6 mt-12 max-w-md w-full">
+            <div><p class="text-3xl font-extrabold text-purple-400"><span class="count" data-to="3">0</span></p><p class="text-[10px] uppercase text-gray-500">Projects</p></div>
+            <div><p class="text-3xl font-extrabold text-purple-400"><span class="count" data-to="1200">0</span>+</p><p class="text-[10px] uppercase text-gray-500">Rows analysed</p></div>
+            <div><p class="text-3xl font-extrabold text-purple-400"><span class="count" data-to="5">0</span></p><p class="text-[10px] uppercase text-gray-500">Core tools</p></div>
+        </div>
+    </section>
+
+    <section id="about" class="max-w-4xl mx-auto py-20 px-6">
+        <h2 class="text-3xl font-bold mb-10 text-center">About Me</h2>
+        <div class="glass-card reveal p-8 rounded-2xl">
+            <h3 class="text-purple-400 font-bold mb-3">Career Objective</h3>
+            <p class="text-gray-300 mb-6 leading-relaxed">
+                Aspiring data analyst seeking an entry-level role where I can apply my skills in Python, SQL, Power BI and Excel to clean data, find patterns and share insights that help a business improve its decisions, while continuing to learn and grow.
+            </p>
+            <p class="text-gray-400 leading-relaxed text-sm">
+                I enjoy asking the right questions of a dataset, checking the data carefully, and explaining the results in plain language.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills" class="max-w-5xl mx-auto py-20 px-6">
+        <h2 class="text-center text-gray-500 text-sm tracking-[0.3em] uppercase mb-12 italic">My Skills</h2>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div class="glass-card card-hover reveal p-6 rounded-xl text-center border-purple-900/50">
+                <i class="fab fa-python text-2xl text-purple-400 mb-3"></i>
+                <p class="text-xs font-bold uppercase">Python</p>
+            </div>
+            <div class="glass-card card-hover reveal p-6 rounded-xl text-center border-purple-900/50">
+                <i class="fas fa-database text-2xl text-purple-400 mb-3"></i>
+                <p class="text-xs font-bold uppercase">SQL</p>
+            </div>
+            <div class="glass-card card-hover reveal p-6 rounded-xl text-center border-purple-900/50">
+                <i class="fas fa-chart-simple text-2xl text-purple-400 mb-3"></i>
+                <p class="text-xs font-bold uppercase">Power BI</p>
+            </div>
+            <div class="glass-card card-hover reveal p-6 rounded-xl text-center border-purple-900/50">
+                <i class="fas fa-chart-pie text-2xl text-purple-400 mb-3"></i>
+                <p class="text-xs font-bold uppercase">Data Visualization</p>
+            </div>
+            <div class="glass-card card-hover reveal p-6 rounded-xl text-center border-purple-900/50">
+                <i class="fas fa-file-excel text-2xl text-purple-400 mb-3"></i>
+                <p class="text-xs font-bold uppercase">Excel</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="max-w-5xl mx-auto py-20 px-6">
+        <h2 class="text-3xl font-bold mb-6 tracking-tight">Featured Projects</h2>
+        <div class="flex flex-wrap gap-2 mb-8" id="tabs">
+            <button class="tab active" data-f="all">All</button>
+            <button class="tab" data-f="analysis">Analysis</button>
+            <button class="tab" data-f="dashboard">Dashboard</button>
+            <button class="tab" data-f="ml">Machine Learning</button>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6" id="grid">
+
+            <div class="glass-card card-hover reveal p-8 rounded-3xl flex flex-col proj" data-cat="analysis" data-i="0">
+                <span class="text-purple-500 text-xs font-bold">DATA ANALYSIS</span>
+                <h3 class="text-xl font-bold mt-2">Job Board Applications Analysis</h3>
+                <p class="text-gray-400 mt-4 text-sm leading-relaxed flex-1">
+                    Cleaned 1,200 job applications and compared hires by source, shortlisting by steps completed, and reply times for paid and unpaid roles. Found that 30% of unpaid-role applications got no reply, against 13% for paid. Practice project on made-up data.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-2 text-[10px] font-bold">
+                    <span class="px-3 py-1 bg-white/5 rounded">PYTHON</span>
+                    <span class="px-3 py-1 bg-white/5 rounded">PANDAS</span>
+                    <span class="px-3 py-1 bg-white/5 rounded">MATPLOTLIB</span>
+                </div>
+                <div class="mt-6 flex justify-between items-center text-sm font-bold"><button class="more text-white hover:text-purple-300">Details <i class="fas fa-arrow-right ml-1"></i></button><a href="https://github.com/katkuri-Ruthika" class="text-purple-400 hover:text-purple-300"><i class="fab fa-github mr-2"></i>GitHub</a></div>
+            </div>
+
+            <div class="glass-card card-hover reveal p-8 rounded-3xl flex flex-col proj" data-cat="dashboard" data-i="1">
+                <span class="text-purple-500 text-xs font-bold">DASHBOARD</span>
+                <h3 class="text-xl font-bold mt-2">Finance Dashboard</h3>
+                <p class="text-gray-400 mt-4 text-sm leading-relaxed flex-1">
+                    Built an interactive financial dashboard that cut weekly reporting time by 40% and removed manual data entry for the finance team.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-2 text-[10px] font-bold">
+                    <span class="px-3 py-1 bg-white/5 rounded">PYTHON</span>
+                    <span class="px-3 py-1 bg-white/5 rounded">DATA VISUALIZATION</span>
+                </div>
+                <div class="mt-6 flex justify-between items-center text-sm font-bold"><button class="more text-white hover:text-purple-300">Details <i class="fas fa-arrow-right ml-1"></i></button><a href="https://github.com/katkuri-Ruthika" class="text-purple-400 hover:text-purple-300"><i class="fab fa-github mr-2"></i>GitHub</a></div>
+            </div>
+
+            <div class="glass-card card-hover reveal p-8 rounded-3xl flex flex-col proj" data-cat="ml" data-i="2">
+                <span class="text-purple-500 text-xs font-bold">MACHINE LEARNING</span>
+                <h3 class="text-xl font-bold mt-2">Fake Job Prediction</h3>
+                <p class="text-gray-400 mt-4 text-sm leading-relaxed flex-1">
+                    Built a machine learning model that flags fraudulent job postings, from cleaning the text data to training and checking the model.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-2 text-[10px] font-bold">
+                    <span class="px-3 py-1 bg-white/5 rounded">PYTHON</span>
+                    <span class="px-3 py-1 bg-white/5 rounded">MACHINE LEARNING</span>
+                </div>
+                <div class="mt-6 flex justify-between items-center text-sm font-bold"><button class="more text-white hover:text-purple-300">Details <i class="fas fa-arrow-right ml-1"></i></button><a href="https://github.com/katkuri-Ruthika" class="text-purple-400 hover:text-purple-300"><i class="fab fa-github mr-2"></i>GitHub</a></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="insight" class="max-w-4xl mx-auto py-20 px-6">
+        <h2 class="text-3xl font-bold mb-3 text-center">Try My Analysis</h2>
+        <p class="text-gray-400 text-sm text-center mb-8">From my job board project (made-up data, 1,200 applications): share of applications that got a first reply. Pick a deadline.</p>
+        <div class="glass-card reveal p-8 rounded-2xl">
+            <div class="flex justify-center gap-2 mb-8" id="days">
+                <button class="tab" data-d="3">By day 3</button>
+                <button class="tab active" data-d="7">By day 7</button>
+                <button class="tab" data-d="14">By day 14</button>
+            </div>
+            <div class="space-y-6 text-sm">
+                <div><div class="flex justify-between mb-1"><span>Paid roles</span><b id="pv">84%</b></div><div class="h-4 bg-white/5 rounded-md"><div id="pb" class="bar bg-purple-500"></div></div></div>
+                <div><div class="flex justify-between mb-1"><span>Unpaid roles</span><b id="uv">41%</b></div><div class="h-4 bg-white/5 rounded-md"><div id="ub" class="bar bg-orange-400"></div></div></div>
+            </div>
+            <p class="text-gray-500 text-xs mt-6 text-center">Overall, 30% of unpaid-role applications never heard back, against 13% for paid roles.</p>
+        </div>
+    </section>
+
+    <div id="modal" class="modal-bg">
+        <div class="glass-card bg-[#120a1f] rounded-2xl p-8 max-w-lg w-full relative">
+            <button id="close" class="absolute top-4 right-5 text-gray-400 hover:text-white text-xl" aria-label="Close">&times;</button>
+            <h3 id="mt" class="text-2xl font-bold mb-3"></h3>
+            <p id="mb" class="text-gray-300 text-sm leading-relaxed mb-4"></p>
+            <ul id="ml" class="text-gray-400 text-sm list-disc pl-5 space-y-1 mb-6"></ul>
+            <a href="https://github.com/katkuri-Ruthika" class="px-5 py-2 bg-purple-600 rounded-full text-sm font-bold hover:bg-purple-700 inline-block"><i class="fab fa-github mr-2"></i>See the code</a>
+        </div>
+    </div>
+
+    <footer id="contact" class="max-w-4xl mx-auto py-20 px-6 text-center border-t border-white/5">
+        <h2 class="text-5xl font-extrabold mb-10">Get In Touch</h2>
+        <div class="grid md:grid-cols-2 gap-12 text-left">
+            <div class="glass-card p-8 rounded-2xl">
+                <h4 class="text-purple-400 font-bold mb-4">Let's Connect</h4>
+                <div class="space-y-4 text-sm text-gray-400 break-words">
+                    <p><i class="fas fa-envelope mr-3 text-white"></i><a href="mailto:ruthikareddy121@gmail.com" class="hover:text-white">ruthikareddy121@gmail.com</a></p>
+                    <p><i class="fab fa-github mr-3 text-white"></i><a href="https://github.com/katkuri-Ruthika" class="hover:text-white">github.com/katkuri-Ruthika</a></p>
+                    <p><i class="fab fa-linkedin mr-3 text-white"></i><a href="https://www.linkedin.com/in/katkuri-ruthika-reddy-2129a22a2" class="hover:text-white">LinkedIn: Katkuri Ruthika Reddy</a></p>
+                </div>
+            </div>
+            <div class="flex flex-col justify-center">
+                <p class="text-gray-500 text-sm italic mb-4">"Turning data into decisions."</p>
+                <form id="form" class="space-y-3 mb-6">
+                    <input id="fn" required placeholder="Your name" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm outline-none focus:border-purple-500">
+                    <textarea id="fm" required rows="3" placeholder="Role or message" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm outline-none focus:border-purple-500"></textarea>
+                    <button class="w-full py-2 bg-purple-600 rounded-lg text-sm font-bold hover:bg-purple-700">Send me an email</button>
+                </form>
+                <div class="flex gap-6">
+                    <a href="https://github.com/katkuri-Ruthika" class="text-3xl hover:text-purple-500 transition"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/katkuri-ruthika-reddy-2129a22a2" class="text-3xl hover:text-purple-500 transition"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:ruthikareddy121@gmail.com" class="text-3xl hover:text-purple-500 transition"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="mt-20 text-[10px] text-gray-700 tracking-[0.4em] uppercase">Katkuri Ruthika Reddy © 2026</p>
+    </footer>
+
+    <script>
+        function hideLoader() {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 800);
+            }, 2000);
+        }
+
+        // typing line
+        const words=['I clean messy data.','I find the story in the numbers.','I build clear dashboards.'];
+        let w=0,c=0,del=false;const t=document.getElementById('typing');
+        (function tick(){const x=words[w];t.textContent=x.slice(0,c);
+            if(!del&&c===x.length){del=true;return setTimeout(tick,1400)}
+            if(del&&c===0){del=false;w=(w+1)%words.length}
+            c+=del?-1:1;setTimeout(tick,del?30:70)})();
+        // reveal + counters
+        const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+        document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+        document.querySelectorAll('.count').forEach(el=>{const to=+el.dataset.to;let n=0;const step=Math.max(1,Math.ceil(to/60));
+            const id=setInterval(()=>{n=Math.min(to,n+step);el.textContent=n;if(n>=to)clearInterval(id)},25)});
+        // scroll progress
+        addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+        // project filter
+        document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
+            document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+            document.querySelectorAll('.proj').forEach(p=>p.style.display=(b.dataset.f==='all'||p.dataset.cat===b.dataset.f)?'flex':'none')});
+        // project details modal
+        const info=[
+         ['Job Board Applications Analysis','Answered three business questions from three months of student job applications.',['Removed 6 duplicate rows, standardised 9 work-mode labels, flagged 15 blank sources','Referral gave the most hires per 100 applications (10.7), but counts per role were small','Applicants finishing all 4 steps were shortlisted 48% of the time, against 9%','Unpaid roles replied slower (median 7 days vs 3) and 30% never replied, against 13%','Tools: Python, pandas, SciPy, Matplotlib. Made-up practice data.']],
+         ['Finance Dashboard','An interactive dashboard for the finance team that replaced manual weekly reporting.',['Removed manual data entry','Cut weekly reporting time by 40%','Tools: Python and data visualization']],
+         ['Fake Job Prediction','A machine learning model that flags fraudulent job postings.',['Cleaned and prepared job posting text','Trained and checked a classification model','Tools: Python, machine learning']]];
+        const m=document.getElementById('modal');
+        document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{const i=b.closest('.proj').dataset.i,d=info[i];
+            mt.textContent=d[0];mb.textContent=d[1];ml.innerHTML=d[2].map(x=>'<li></li>').join('');
+            [...ml.children].forEach((li,k)=>li.textContent=d[2][k]);m.classList.add('open')});
+        close.onclick=()=>m.classList.remove('open');m.onclick=e=>{if(e.target===m)m.classList.remove('open')};
+        addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('open')});
+        // interactive chart
+        const data={3:[56,11],7:[84,41],14:[87,64]};
+        function setD(d){pv.textContent=data[d][0]+'%';uv.textContent=data[d][1]+'%';pb.style.width=data[d][0]+'%';ub.style.width=data[d][1]+'%';
+            document.querySelectorAll('#days .tab').forEach(x=>x.classList.toggle('active',x.dataset.d==d))}
+        document.querySelectorAll('#days .tab').forEach(b=>b.onclick=()=>setD(b.dataset.d));setD(7);
+        // contact form -> email
+        form.onsubmit=e=>{e.preventDefault();location.href='mailto:ruthikareddy121@gmail.com?subject='+encodeURIComponent('Opportunity for Ruthika from '+fn.value)+'&body='+encodeURIComponent(fm.value)};
+    </script>
+</body>
+</html>
